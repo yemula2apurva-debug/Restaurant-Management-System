@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestroPro | Restaurant Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+            <h2>Restro<span>Pro</span></h2>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </a>
+
+            <a href="#" class="nav-link" data-page="menu">
+                <i class="fa-solid fa-book-open"></i> Food Menu
+            </a>
+
+            <a href="#" class="nav-link" data-page="orders">
+                <i class="fa-solid fa-receipt"></i> Orders
+            </a>
+
+            <a href="#" class="nav-link" data-page="tables">
+                <i class="fa-solid fa-chair"></i> Tables
+            </a>
+
+            <a href="#" class="nav-link" data-page="customers">
+                <i class="fa-solid fa-users"></i> Customers
+            </a>
+
+            <a href="#" class="nav-link" data-page="billing">
+                <i class="fa-solid fa-file-invoice-dollar"></i> Billing
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <i class="fa-solid fa-headset"></i>
+                <h4>Need Assistance?</h4>
+                <p>Manage your restaurant efficiently.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="avatar">AD</div>
+                <div>
+                    <h4>Admin User</h4>
+                    <small>Restaurant Manager</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">
+                    Restaurant / <span id="breadcrumb">Dashboard</span>
+                </p>
+                <h2 id="pageTitle">Dashboard Overview</h2>
+            </div>
+
+            <div class="top-actions">
+                <div class="date-display">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="todayDate"></span>
+                </div>
+
+                <button class="notification-btn" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="avatar">AD</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboardPage" class="page active-page">
+
+            <div class="welcome-banner">
+                <div>
+                    <p>WELCOME BACK, ADMIN 👋</p>
+                    <h1>Restaurant Overview</h1>
+                    <span>Manage your restaurant operations in one place.</span>
+                </div>
+                <i class="fa-solid fa-utensils banner-icon"></i>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Revenue</span>
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                        </div>
+                    </div>
+                    <h2 id="totalRevenue">₹0</h2>
+                    <p>Completed orders</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Orders</span>
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                    </div>
+                    <h2 id="totalOrders">0</h2>
+                    <p>All restaurant orders</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Menu Items</span>
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-bowl-food"></i>
+                        </div>
+                    </div>
+                    <h2 id="totalMenu">0</h2>
+                    <p>Available food items</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Customers</span>
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <h2 id="totalCustomers">0</h2>
+                    <p>Registered customers</p>
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Order Summary</h3>
+                            <p>Current order status</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-list" id="orderSummary"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Quick Actions</h3>
+                            <p>Manage restaurant operations</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <button onclick="showPage('menu')">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Food Item
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                        <button onclick="showPage('orders')">
+                            <i class="fa-solid fa-receipt"></i>
+                            Manage Orders
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                        <button onclick="showPage('tables')">
+                            <i class="fa-solid fa-chair"></i>
+                            Manage Tables
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                        <button onclick="showPage('billing')">
+                            <i class="fa-solid fa-file-invoice"></i>
+                            Generate Bill
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Orders</h3>
+                        <p>Latest restaurant transactions</p>
+                    </div>
+
+                    <button class="text-btn" onclick="showPage('orders')">
+                        View All →
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ORDER ID</th>
+                                <th>CUSTOMER</th>
+                                <th>ITEM</th>
+                                <th>AMOUNT</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrders"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- MENU PAGE -->
+        <section id="menuPage" class="page">
+
+            <div class="page-toolbar">
+                <div>
+                    <h3>Food Menu</h3>
+                    <p>Manage restaurant food and beverages.</p>
+                </div>
+
+                <button class="primary-btn" onclick="openMenuModal()">
+                    <i class="fa-solid fa-plus"></i> Add Food
+                </button>
+            </div>
+
+            <div class="panel">
+                <div class="filters">
+                    <div class="search-box">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="menuSearch" placeholder="Search food items...">
+                    </div>
+
+                    <select id="menuCategory">
+                        <option value="All">All Categories</option>
+                        <option>Starter</option>
+                        <option>Main Course</option>
+                        <option>Pizza</option>
+                        <option>Beverage</option>
+                        <option>Dessert</option>
+                    </select>
+                </div>
+
+                <div id="menuGrid" class="menu-grid"></div>
+            </div>
+        </section>
+
+        <!-- ORDERS PAGE -->
+        <section id="ordersPage" class="page">
+
+            <div class="page-toolbar">
+                <div>
+                    <h3>Order Management</h3>
+                    <p>Track and manage customer orders.</p>
+                </div>
+
+                <button class="primary-btn" onclick="showPage('billing')">
+                    <i class="fa-solid fa-plus"></i> New Order
+                </button>
+            </div>
+
+            <div class="panel">
+                <div class="filters">
+                    <div class="search-box">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="orderSearch" placeholder="Search order or customer...">
+                    </div>
+
+                    <select id="orderFilter">
+                        <option value="All">All Status</option>
+                        <option>Pending</option>
+                        <option>Preparing</option>
+                        <option>Completed</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ORDER ID</th>
+                                <th>CUSTOMER</th>
+                                <th>ITEMS</th>
+                                <th>AMOUNT</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TABLES PAGE -->
+        <section id="tablesPage" class="page">
+
+            <div class="page-toolbar">
+                <div>
+                    <h3>Table Management</h3>
+                    <p>Monitor restaurant table availability.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Tables</span>
+                    <h2 id="allTables">12</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Available</span>
+                    <h2 id="availableTables">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Occupied</span>
+                    <h2 id="occupiedTables">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Reserved</span>
+                    <h2 id="reservedTables">0</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Restaurant Tables</h3>
+                </div>
+
+                <div id="tableGrid" class="table-grid"></div>
+            </div>
+        </section>
+
+        <!-- CUSTOMERS PAGE -->
+        <section id="customersPage" class="page">
+
+            <div class="page-toolbar">
+                <div>
+                    <h3>Customer Management</h3>
+                    <p>View restaurant customer information.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="search-box customer-search">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="customerSearch" placeholder="Search customers...">
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>CUSTOMER</th>
+                                <th>PHONE</th>
+                                <th>TOTAL ORDERS</th>
+                                <th>TOTAL SPENT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- BILLING PAGE -->
+        <section id="billingPage" class="page">
+
+            <div class="page-toolbar">
+                <div>
+                    <h3>Billing & Checkout</h3>
+                    <p>Create a new customer order and calculate the bill.</p>
+                </div>
+            </div>
+
+            <div class="billing-layout">
+
+                <div class="panel">
+                    <h3>Customer Details</h3>
+
+                    <div class="form-group">
+                        <label>Customer Name</label>
+                        <input type="text" id="billCustomer" placeholder="Enter customer name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="billPhone" placeholder="10 digit mobile number" pattern="[0-9]{10}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Table Number</label>
+                        <select id="billTable">
+                            <option value="Takeaway">Takeaway</option>
+                        </select>
+                    </div>
+
+                    <hr>
+
+                    <h3>Add Food Items</h3>
+
+                    <div class="form-group">
+                        <label>Select Food</label>
+                        <select id="billFood"></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" id="billQuantity" min="1" value="1">
+                    </div>
+
+                    <button class="primary-btn full-btn" onclick="addToCart()">
+                        <i class="fa-solid fa-cart-plus"></i> Add To Order
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <h3>Order Summary</h3>
+
+                    <div id="cartItems" class="cart-items">
+                        <p class="empty-state">No items added yet.</p>
+                    </div>
+
+                    <div class="bill-total">
+                        <div>
+                            <span>Subtotal</span>
+                            <strong id="billSubtotal">₹0</strong>
+                        </div>
+
+                        <div>
+                            <span>GST (5%)</span>
+                            <strong id="billTax">₹0</strong>
+                        </div>
+
+                        <div class="grand-total">
+                            <span>Total Amount</span>
+                            <strong id="billTotal">₹0</strong>
+                        </div>
+                    </div>
+
+                    <button class="primary-btn full-btn" onclick="placeOrder()">
+                        <i class="fa-solid fa-check"></i> Place Order
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+
+<!-- FOOD MODAL -->
+<div class="modal-overlay" id="menuModal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="menuModalTitle">Add Food Item</h2>
+                <p>Enter food item information.</p>
+            </div>
+
+            <button class="close-btn" onclick="closeMenuModal()">&times;</button>
+        </div>
+
+        <form id="menuForm">
+
+            <input type="hidden" id="foodEditId">
+
+            <div class="form-group">
+                <label>Food Name *</label>
+                <input type="text" id="foodName" required placeholder="Enter food name">
+            </div>
+
+            <div class="form-group">
+                <label>Category *</label>
+                <select id="foodCategory" required>
+                    <option value="">Select Category</option>
+                    <option>Starter</option>
+                    <option>Main Course</option>
+                    <option>Pizza</option>
+                    <option>Beverage</option>
+                    <option>Dessert</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Price (₹) *</label>
+                <input type="number" id="foodPrice" min="1" required>
+            </div>
+
+            <div class="form-group">
+                <label>Food Description</label>
+                <input type="text" id="foodDescription" placeholder="Describe the food">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" onclick="closeMenuModal()">Cancel</button>
+                <button type="submit" class="primary-btn" id="foodSaveButton">Save Food</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
